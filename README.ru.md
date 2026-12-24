@@ -7,14 +7,11 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![Platform: Windows | Linux | macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)]()
 [![CI](https://github.com/dev-bricks/CodeBox/actions/workflows/ci.yml/badge.svg)](https://github.com/dev-bricks/CodeBox/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-360%20passed%20%7C%20100%25-brightgreen.svg)]()
-[![Privacy: Zero-Egress](https://img.shields.io/badge/privacy-100%25%20local--first%20%7C%20zero--egress-success.svg)](SECURITY.md)
 [![Security Policy](https://img.shields.io/badge/security-bilingual%20policy-blue.svg)](SECURITY.md)
 [![Ecosystem: dev-bricks](https://img.shields.io/badge/ecosystem-dev--bricks-blue.svg)](https://github.com/dev-bricks)
 [![Part of: open-bricks](https://img.shields.io/badge/part%20of-open--bricks-blue.svg)](https://github.com/open-bricks)
 [![LSP Ready](https://img.shields.io/badge/LSP-ready-purple.svg)]()
 [![Version: 0.3.5](https://img.shields.io/badge/version-0.3.5-green.svg)](CHANGELOG.md)
-[![SBOM Level 1](https://img.shields.io/badge/SBOM-Level%201%20Audited-blue.svg)](THIRD_PARTY_LICENSES.md)
 [![Last Checked](https://img.shields.io/badge/last%20checked-2026--10--04-informational.svg)](llms.txt)
 [![llms.txt](https://img.shields.io/badge/llms.txt-available-green.svg)](llms.txt)
 
@@ -37,7 +34,7 @@ CodeBox - это локальная (local-first) настольная IDE дл�
 - [4. Ключевые возможности и инварианты времени выполнения](#key-capabilities--runtime-invariants)
 - [5. Визуальная демонстрация](#visual-showcase)
 - [6. Целевые персоны и сценарии использования](#target-personas--use-cases)
-- [7. Сравнительная матрица с альтернативами](#comparative-matrix-vs-alternatives)
+- [7. Свойства в обзоре](#comparative-matrix-vs-alternatives)
 - [8. Функции и возможности](#features)
 - [9. Установка и быстрый старт](#installation--quickstart)
 - [10. Настройка Language Server Protocol (LSP)](#language-server-protocol-lsp-setup)
@@ -211,22 +208,20 @@ CodeBox спроектирован для разработчиков, ценящ
 ---
 
 <a id="comparative-matrix-vs-alternatives"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a>
-## Сравнительная матрица с альтернативами
+## Свойства в обзоре
 
-Следующая матрица сопоставляет CodeBox с 4 распространёнными настольными средами разработки по 10 критически важным техническим инвариантам:
-
-| Технический инвариант | CodeBox (dev-bricks) | VS Code / VSCodium | Sublime Text | PyCharm Community | Лёгкие CLI-редакторы (Micro/Nano) |
-|---|---|---|---|---|---|
-| **INV-LOCAL-01: 100% Zero-Egress** | **Встроенная гарантия** (ноль телеметрии, полностью офлайн) | Частично / требуется ручное отключение телеметрии | Встроенная (коммерческий закрытый код) | Требуется отключение телеметрии | Встроенная (только терминал) |
-| **INV-PERF-02: Холодный старт и память** | **Холодный старт <1,0 с** (нативный PySide6/Qt) | Тяжёлый (раздутое потребление ОЗУ из-за Electron / Chromium) | Очень быстрый (проприетарный C++) | Медленный (нагрузка на память от JVM) | Мгновенный |
-| **INV-LGPL-03: Изоляция от копилефта** | **Чисто разрешающая лицензия / динамическая LGPL** | Смешанная MIT / проприетарный маркетплейс | Проприетарная лицензия | Apache 2.0 | GPL-3.0 (копилефт) |
-| **INV-CRASH-04: Защита от сбоя сохранения** | **Защищённые буферы** (состояние сохраняется при ошибке записи) | Да | Да | Да | Уязвим к аварийному завершению терминала |
-| **INV-LSP-05: Асинхронный движок LSP** | **Потокобезопасный клиент Qt** (`pylsp`, `clangd` и др.) | Стандарт LSP первого класса | Через плагин LSP | Встроенное проприетарное индексирование | Нет / внешняя обёртка LSP |
-| **INV-TERM-06: Встроенный терминал для нескольких оболочек** | **Терминал на `QProcess`** (cmd/PowerShell/bash) | Встроенный xterm.js | Нет (внешний терминал) | Встроенный терминал | Нативная среда оболочки |
-| **INV-PLUG-07: Декларативные плагины JSON** | **Мгновенные схемы JSON** (без компиляции) | Пакет расширения на TypeScript | Скрипты Python / пакеты | Плагины на Java / Kotlin | Правила синтаксиса в файле конфигурации |
-| **INV-PORT-08: Многокорневые рабочие пространства** | **`.codebox-workspace`** (относительные переносимые пути) | `.code-workspace` | `.sublime-project` | Каталог проекта `.idea` | Аргументы-каталоги |
-| **INV-GIT-09: Встроенный Git porcelain и Diff** | **Статус Porcelain + унифицированный Diff** | Богатая интеграция с Git | Базовые индикаторы Git | Богатая интеграция с Git | Команды git в CLI |
-| **INV-SLA-10: SLA безопасности 48 ч и § 521 BGB** | **Формальный SLA + уведомление по § 521 BGB** | Сортировка силами сообщества | Поддержка вендора | Трекер JetBrains | По мере возможности |
+| Технический инвариант | CodeBox (dev-bricks) |
+|---|---|
+| **INV-LOCAL-01: 100% Zero-Egress** | **Встроенная гарантия** (ноль телеметрии, полностью офлайн) |
+| **INV-PERF-02: Холодный старт и память** | **Холодный старт <1,0 с** (нативный PySide6/Qt) |
+| **INV-LGPL-03: Изоляция от копилефта** | **Чисто разрешающая лицензия / динамическая LGPL** |
+| **INV-CRASH-04: Защита от сбоя сохранения** | **Защищённые буферы** (состояние сохраняется при ошибке записи) |
+| **INV-LSP-05: Асинхронный движок LSP** | **Потокобезопасный клиент Qt** (`pylsp`, `clangd` и др.) |
+| **INV-TERM-06: Встроенный терминал для нескольких оболочек** | **Терминал на `QProcess`** (cmd/PowerShell/bash) |
+| **INV-PLUG-07: Декларативные плагины JSON** | **Мгновенные схемы JSON** (без компиляции) |
+| **INV-PORT-08: Многокорневые рабочие пространства** | **`.codebox-workspace`** (относительные переносимые пути) |
+| **INV-GIT-09: Встроенный Git porcelain и Diff** | **Статус Porcelain + унифицированный Diff** |
+| **INV-SLA-10: SLA безопасности 48 ч и § 521 BGB** | **Целевой SLA + уведомление по § 521 BGB** |
 
 ---
 
@@ -411,7 +406,7 @@ CodeBox придерживается строгих стандартов без�
 - **100% офлайн-среда выполнения (`INV-LOCAL-01`)**: никакого отслеживания, телеметрии или несанкционированного обмена данными с облаком.
 - **Работа без повышения привилегий (`INV-NOELEV-02`)**: строго в рамках стандартных прав пользователя (RunAsInvoker).
 - **SLA реагирования в 48 часов (`INV-SLA-10`)**: по всем сообщениям об уязвимостях первичная сортировка проводится в течение 48 часов.
-- **Конфиденциальное сообщение об уязвимостях**: о них следует сообщать приватно через [GitHub Security Advisories](https://github.com/dev-bricks/CodeBox/security/advisories/new) или по электронной почте `security@ellmos.ai` и `lukas@open-bricks.org`.
+- **Конфиденциальное сообщение об уязвимостях**: о них следует сообщать приватно через [GitHub Security Advisories](https://github.com/dev-bricks/CodeBox/security/advisories/new) или по электронной почте `kontakt@lukas-geiger-ai.de`.
 
 ---
 

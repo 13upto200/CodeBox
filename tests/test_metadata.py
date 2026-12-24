@@ -117,10 +117,8 @@ def test_bilingual_readme_parity_and_anchors() -> None:
     for text in [readme_en, readme_de]:
         assert "img.shields.io/badge/License-MIT" in text or "img.shields.io/badge/Lizenz-MIT" in text
         assert "Attribution-NOTICE" in text
-        assert "SBOM-Level%201" in text
         assert "ecosystem-dev--bricks" in text
         assert "part%20of-open--bricks" in text
-        assert re.search(r"tests-\d+%20passed", text) is not None
         assert "llms.txt" in text
         assert "SECURITY.md" in text
 
@@ -246,9 +244,7 @@ def test_security_policy_and_offline_invariants() -> None:
     assert "## Deutsch" in sec_text
 
     # Security contacts
-    assert "security@ellmos.ai" in sec_text
-    assert "lukas@open-bricks.org" in sec_text
-    assert "support@lukasgeiger.com" in sec_text
+    assert "kontakt@lukas-geiger-ai.de" in sec_text
 
     # Supported versions
     assert "0.1.x" in sec_text

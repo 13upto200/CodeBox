@@ -7,14 +7,11 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![Platform: Windows | Linux | macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)]()
 [![CI](https://github.com/dev-bricks/CodeBox/actions/workflows/ci.yml/badge.svg)](https://github.com/dev-bricks/CodeBox/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-360%20passed%20%7C%20100%25-brightgreen.svg)]()
-[![Privacy: Zero-Egress](https://img.shields.io/badge/privacy-100%25%20local--first%20%7C%20zero--egress-success.svg)](SECURITY.md)
 [![Security Policy](https://img.shields.io/badge/security-bilingual%20policy-blue.svg)](SECURITY.md)
 [![Ecosystem: dev-bricks](https://img.shields.io/badge/ecosystem-dev--bricks-blue.svg)](https://github.com/dev-bricks)
 [![Part of: open-bricks](https://img.shields.io/badge/part%20of-open--bricks-blue.svg)](https://github.com/open-bricks)
 [![LSP Ready](https://img.shields.io/badge/LSP-ready-purple.svg)]()
 [![Version: 0.3.5](https://img.shields.io/badge/version-0.3.5-green.svg)](CHANGELOG.md)
-[![SBOM Level 1](https://img.shields.io/badge/SBOM-Level%201%20Audited-blue.svg)](THIRD_PARTY_LICENSES.md)
 [![Last Checked](https://img.shields.io/badge/last%20checked-2026--10--04-informational.svg)](llms.txt)
 [![llms.txt](https://img.shields.io/badge/llms.txt-available-green.svg)](llms.txt)
 
@@ -37,7 +34,7 @@ CodeBox 是一款本地优先（local-first）的桌面 IDE，面向 Windows、L
 - [4. 核心能力与运行时不变量](#key-capabilities--runtime-invariants)
 - [5. 视觉展示](#visual-showcase)
 - [6. 目标用户画像与使用场景](#target-personas--use-cases)
-- [7. 与其他方案的对比矩阵](#comparative-matrix-vs-alternatives)
+- [7. 特性一览](#comparative-matrix-vs-alternatives)
 - [8. 功能与能力](#features)
 - [9. 安装与快速入门](#installation--quickstart)
 - [10. Language Server Protocol（LSP）配置](#language-server-protocol-lsp-setup)
@@ -211,22 +208,20 @@ CodeBox 面向注重隐私的开发者、系统工程师以及需要物理隔离
 ---
 
 <a id="comparative-matrix-vs-alternatives"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a>
-## 7. 与其他方案的对比矩阵
+## 7. 特性一览
 
-下表围绕 10 项关键技术不变量，将 CodeBox 与 4 种主流桌面开发环境进行对比：
-
-| 技术不变量 | CodeBox (dev-bricks) | VS Code / VSCodium | Sublime Text | PyCharm Community | 轻量级 CLI (Micro/Nano) |
-|---|---|---|---|---|---|
-| **INV-LOCAL-01: 100% Zero-Egress** | **原生保证**（零遥测，完全离线） | 部分 / 需手动退出遥测 | 原生（商业闭源） | 需退出遥测 | 原生（仅终端） |
-| **INV-PERF-02: 冷启动与内存** | **冷启动 <1.0 秒**（原生 PySide6/Qt） | 沉重（Electron / Chromium 内存膨胀） | 非常快（专有 C++） | 慢（JVM 内存占用） | 瞬时 |
-| **INV-LGPL-03: 零 Copyleft 隔离** | **纯宽松许可 / 动态 LGPL** | MIT 与专有市场混合 | 专有许可证 | Apache 2.0 | GPL-3.0 (Copyleft) |
-| **INV-CRASH-04: 保存失败保护** | **受保护缓冲区**（写入出错时保留状态） | 是 | 是 | 是 | 易受终端中止影响 |
-| **INV-LSP-05: 异步 LSP 引擎** | **线程安全的 Qt 客户端**（`pylsp`、`clangd` 等） | 一等公民级 LSP 标准 | 通过 LSP 插件 | 内置专有索引 | 无 / 外部 LSP 包装器 |
-| **INV-TERM-06: 内嵌多 Shell** | **`QProcess` 终端**（cmd/PowerShell/bash） | 集成 xterm.js | 无（外部终端） | 集成终端 | 原生 shell 环境 |
-| **INV-PLUG-07: 声明式 JSON 插件** | **即时 JSON Schema**（零编译） | TypeScript 扩展包 | Python 脚本 / 软件包 | Java / Kotlin 插件 | 配置文件语法规则 |
-| **INV-PORT-08: 多根工作区** | **`.codebox-workspace`**（相对可移植路径） | `.code-workspace` | `.sublime-project` | `.idea` 项目目录 | 目录参数 |
-| **INV-GIT-09: 内置 Porcelain Git 与 Diff** | **Porcelain 状态 + 统一 Diff** | 丰富的 Git 集成 | 基础 Git 徽标 | 丰富的 Git 集成 | CLI git 命令 |
-| **INV-SLA-10: 48 小时安全 SLA 与 § 521 BGB** | **正式 SLA + § 521 BGB 声明** | 社区分流 | 厂商支持 | JetBrains 追踪器 | 尽力而为 |
+| 技术不变量 | CodeBox (dev-bricks) |
+|---|---|
+| **INV-LOCAL-01: 100% Zero-Egress** | **原生保证**（零遥测，完全离线） |
+| **INV-PERF-02: 冷启动与内存** | **冷启动 <1.0 秒**（原生 PySide6/Qt） |
+| **INV-LGPL-03: 零 Copyleft 隔离** | **纯宽松许可 / 动态 LGPL** |
+| **INV-CRASH-04: 保存失败保护** | **受保护缓冲区**（写入出错时保留状态） |
+| **INV-LSP-05: 异步 LSP 引擎** | **线程安全的 Qt 客户端**（`pylsp`、`clangd` 等） |
+| **INV-TERM-06: 内嵌多 Shell** | **`QProcess` 终端**（cmd/PowerShell/bash） |
+| **INV-PLUG-07: 声明式 JSON 插件** | **即时 JSON Schema**（零编译） |
+| **INV-PORT-08: 多根工作区** | **`.codebox-workspace`**（相对可移植路径） |
+| **INV-GIT-09: 内置 Porcelain Git 与 Diff** | **Porcelain 状态 + 统一 Diff** |
+| **INV-SLA-10: 48 小时安全 SLA 与 § 521 BGB** | **SLA 目标 + § 521 BGB 声明** |
 
 ---
 
@@ -411,7 +406,7 @@ CodeBox 遵循严格的安全和隐私标准。完整细节请参阅 [SECURITY.m
 - **100% 离线运行时（`INV-LOCAL-01`）**：无跟踪、无遥测，也没有未经请求的云端通信。
 - **无特权运行（`INV-NOELEV-02`）**：严格在标准用户权限内运行（RunAsInvoker）。
 - **48 小时响应 SLA（`INV-SLA-10`）**：所有漏洞报告均在 48 小时内获得初步分流。
-- **保密报告**：漏洞应通过 [GitHub Security Advisories](https://github.com/dev-bricks/CodeBox/security/advisories/new) 私下报告，或发送电子邮件至 `security@ellmos.ai` 和 `lukas@open-bricks.org`。
+- **保密报告**：漏洞应通过 [GitHub Security Advisories](https://github.com/dev-bricks/CodeBox/security/advisories/new) 私下报告，或发送电子邮件至 `kontakt@lukas-geiger-ai.de`。
 
 ---
 

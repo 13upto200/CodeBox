@@ -102,7 +102,7 @@ CodeBox enforces strict runtime invariants across all editing, diagnostics, and 
 | **INV-PLUG-07** | Extensibility | **Declarative JSON Plugin Isolation** | Language definitions, keywords, comments, and auto-close pairs load declaratively via JSON schemas without requiring runtime code compilation. |
 | **INV-PORT-08** | Workspace Management | **Multi-Root Workspaces & Relative Path Portability** | Workspace state (`.codebox-workspace`) serializes relative paths, enabling seamless multi-host repository sharing across Windows, Linux, and macOS. |
 | **INV-GIT-09** | Version Control | **Porcelain Git Status & Built-in Diff Viewer** | Read-only porcelain status parsing (`git status --porcelain=v1`) and side-by-side / unified diff inspection without external Git GUI dependencies. |
-| **INV-SLA-10** | Governance & Support | **48-Hour Security Response SLA & § 521 BGB Statutory Compliance** | Formal 48-hour triage guarantee for security advisories and explicit German statutory liability limitation pursuant to Section 521 BGB. |
+| **INV-SLA-10** | Governance & Support | **48-Hour Security Response SLA & § 521 BGB Statutory Compliance** | 48-hour triage goal for security advisories and explicit German statutory liability limitation pursuant to Section 521 BGB. |
 
 ---
 

@@ -1,5 +1,9 @@
 # Security Policy / Sicherheitsrichtlinie
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 [English](#english) | [Deutsch](#deutsch)
 
 ---
@@ -25,10 +29,7 @@ If you discover a security vulnerability in CodeBox, please report it responsibl
 1. **Do NOT open a public GitHub issue.**
 2. **Use GitHub's [Private Vulnerability Reporting](https://github.com/dev-bricks/CodeBox/security/advisories/new)** to submit your findings confidentially.
 3. If GitHub Advisories is unavailable, contact the maintainers directly via email:
-   - `security@dev-bricks.org`
-   - `security@ellmos.ai`
-   - `lukas@open-bricks.org`
-   - `support@lukasgeiger.com`
+   - `kontakt@lukas-geiger-ai.de`
 
 Please include:
 - A description of the vulnerability and potential impact
@@ -75,10 +76,7 @@ Wenn Sie eine Sicherheitslücke in CodeBox entdecken, melden Sie diese bitte ver
 1. **Erstellen Sie KEIN öffentliches GitHub-Issue.**
 2. Nutzen Sie die **[Private Sicherheitsmeldung (GitHub Advisories)](https://github.com/dev-bricks/CodeBox/security/advisories/new)** für eine vertrauliche Meldung.
 3. Alternativ erreichen Sie das Sicherheitsteam direkt per E-Mail:
-   - `security@dev-bricks.org`
-   - `security@ellmos.ai`
-   - `lukas@open-bricks.org`
-   - `support@lukasgeiger.com`
+   - `kontakt@lukas-geiger-ai.de`
 
 Bitte fügen Sie Ihrer Meldung folgende Informationen bei:
 - Beschreibung der Schwachstelle und möglicher Auswirkungen

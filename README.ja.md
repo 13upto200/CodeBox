@@ -7,14 +7,11 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![Platform: Windows | Linux | macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)]()
 [![CI](https://github.com/dev-bricks/CodeBox/actions/workflows/ci.yml/badge.svg)](https://github.com/dev-bricks/CodeBox/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-360%20passed%20%7C%20100%25-brightgreen.svg)]()
-[![Privacy: Zero-Egress](https://img.shields.io/badge/privacy-100%25%20local--first%20%7C%20zero--egress-success.svg)](SECURITY.md)
 [![Security Policy](https://img.shields.io/badge/security-bilingual%20policy-blue.svg)](SECURITY.md)
 [![Ecosystem: dev-bricks](https://img.shields.io/badge/ecosystem-dev--bricks-blue.svg)](https://github.com/dev-bricks)
 [![Part of: open-bricks](https://img.shields.io/badge/part%20of-open--bricks-blue.svg)](https://github.com/open-bricks)
 [![LSP Ready](https://img.shields.io/badge/LSP-ready-purple.svg)]()
 [![Version: 0.3.5](https://img.shields.io/badge/version-0.3.5-green.svg)](CHANGELOG.md)
-[![SBOM Level 1](https://img.shields.io/badge/SBOM-Level%201%20Audited-blue.svg)](THIRD_PARTY_LICENSES.md)
 [![Last Checked](https://img.shields.io/badge/last%20checked-2026--10--04-informational.svg)](llms.txt)
 [![llms.txt](https://img.shields.io/badge/llms.txt-available-green.svg)](llms.txt)
 
@@ -37,7 +34,7 @@ CodeBox は、Windows、Linux、macOS の開発者向けのローカルファー
 - [4. 主要機能とランタイム不変条件](#key-capabilities--runtime-invariants)
 - [5. ビジュアルショーケース](#visual-showcase)
 - [6. 想定ペルソナとユースケース](#target-personas--use-cases)
-- [7. 代替製品との比較マトリクス](#comparative-matrix-vs-alternatives)
+- [7. 特徴の一覧](#comparative-matrix-vs-alternatives)
 - [8. 特徴と機能](#features)
 - [9. インストールとクイックスタート](#installation--quickstart)
 - [10. Language Server Protocol (LSP) のセットアップ](#language-server-protocol-lsp-setup)
@@ -211,22 +208,20 @@ CodeBox は、エアギャップ環境のデスクトップ IDE を必要とす�
 ---
 
 <a id="comparative-matrix-vs-alternatives"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a>
-## 代替製品との比較マトリクス
+## 特徴の一覧
 
-次のマトリクスは、CodeBox を普及している 4 つのデスクトップ開発環境と、10 の重要な技術的不変条件にわたって比較したものです。
-
-| 技術的不変条件 | CodeBox (dev-bricks) | VS Code / VSCodium | Sublime Text | PyCharm Community | 軽量 CLI (Micro/Nano) |
-|---|---|---|---|---|---|
-| **INV-LOCAL-01: 100% ゼロエグレス** | **ネイティブな保証** (テレメトリなし、完全オフライン) | 部分的 / テレメトリの手動オプトアウトが必要 | ネイティブ (商用クローズドソース) | テレメトリのオプトアウトが必要 | ネイティブ (ターミナルのみ) |
-| **INV-PERF-02: コールドスタートとメモリ** | **コールドスタート 1.0 秒未満** (ネイティブ PySide6/Qt) | 重い (Electron / Chromium による RAM の肥大化) | 非常に高速 (独自 C++) | 遅い (JVM のメモリフットプリント) | 瞬時 |
-| **INV-LGPL-03: ゼロコピーレフト分離** | **純粋なパーミッシブ / 動的 LGPL** | MIT と独自マーケットプレイスの混在 | 独自ライセンス | Apache 2.0 | GPL-3.0 (コピーレフト) |
-| **INV-CRASH-04: 保存失敗ガード** | **ガード付きバッファ** (書き込みエラー時も状態を保持) | あり | あり | あり | ターミナルの中断に弱い |
-| **INV-LSP-05: 非同期 LSP エンジン** | **スレッドセーフな Qt クライアント** (`pylsp`、`clangd` など) | 第一級の LSP 標準 | LSP プラグイン経由 | 組み込みの独自インデックス | なし / 外部 LSP ラッパー |
-| **INV-TERM-06: 組み込みマルチシェル** | **`QProcess` ターミナル** (cmd/PowerShell/bash) | 統合 xterm.js | なし (外部ターミナル) | 統合ターミナル | ネイティブのシェル環境 |
-| **INV-PLUG-07: 宣言型 JSON プラグイン** | **即時 JSON スキーマ** (コンパイル不要) | TypeScript 拡張バンドル | Python スクリプト / パッケージ | Java / Kotlin プラグイン | 設定ファイルの構文規則 |
-| **INV-PORT-08: マルチルートワークスペース** | **`.codebox-workspace`** (相対パスでポータブル) | `.code-workspace` | `.sublime-project` | `.idea` プロジェクトディレクトリ | ディレクトリ引数 |
-| **INV-GIT-09: 組み込み Porcelain Git と Diff** | **Porcelain ステータス + Unified Diff** | 充実した Git 連携 | 基本的な Git バッジ | 充実した Git 連携 | CLI の git コマンド |
-| **INV-SLA-10: 48 時間セキュリティ SLA と § 521 BGB** | **正式な SLA + § 521 BGB 通知** | コミュニティによるトリアージ | ベンダーサポート | JetBrains トラッカー | ベストエフォート |
+| 技術的不変条件 | CodeBox (dev-bricks) |
+|---|---|
+| **INV-LOCAL-01: 100% ゼロエグレス** | **ネイティブな保証** (テレメトリなし、完全オフライン) |
+| **INV-PERF-02: コールドスタートとメモリ** | **コールドスタート 1.0 秒未満** (ネイティブ PySide6/Qt) |
+| **INV-LGPL-03: ゼロコピーレフト分離** | **純粋なパーミッシブ / 動的 LGPL** |
+| **INV-CRASH-04: 保存失敗ガード** | **ガード付きバッファ** (書き込みエラー時も状態を保持) |
+| **INV-LSP-05: 非同期 LSP エンジン** | **スレッドセーフな Qt クライアント** (`pylsp`、`clangd` など) |
+| **INV-TERM-06: 組み込みマルチシェル** | **`QProcess` ターミナル** (cmd/PowerShell/bash) |
+| **INV-PLUG-07: 宣言型 JSON プラグイン** | **即時 JSON スキーマ** (コンパイル不要) |
+| **INV-PORT-08: マルチルートワークスペース** | **`.codebox-workspace`** (相対パスでポータブル) |
+| **INV-GIT-09: 組み込み Porcelain Git と Diff** | **Porcelain ステータス + Unified Diff** |
+| **INV-SLA-10: 48 時間セキュリティ SLA と § 521 BGB** | **SLA 目標 + § 521 BGB 通知** |
 
 ---
 
@@ -411,7 +406,7 @@ CodeBox は、厳格なセキュリティおよびプライバシー基準に準
 - **100% オフラインのランタイム (`INV-LOCAL-01`)**: トラッキング、テレメトリ、求められていないクラウド通信は一切ありません。
 - **非特権での動作 (`INV-NOELEV-02`)**: 標準のユーザー権限 (RunAsInvoker) の範囲内でのみ動作します。
 - **48 時間対応 SLA (`INV-SLA-10`)**: すべての脆弱性報告は、48 時間以内に最初のトリアージを受けます。
-- **機密報告**: 脆弱性は、[GitHub Security Advisories](https://github.com/dev-bricks/CodeBox/security/advisories/new) を通じて、または `security@ellmos.ai` および `lukas@open-bricks.org` へのメールで、非公開で報告してください。
+- **機密報告**: 脆弱性は、[GitHub Security Advisories](https://github.com/dev-bricks/CodeBox/security/advisories/new) を通じて、または `kontakt@lukas-geiger-ai.de` へのメールで、非公開で報告してください。
 
 ---
 

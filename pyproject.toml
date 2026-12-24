@@ -11,7 +11,7 @@ requires-python = ">=3.10"
 license = { text = "MIT" }
 license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_LICENSES.md", "THIRD_PARTY_LICENSES.txt"]
 authors = [
-    { name = "dev-bricks Maintainers", email = "support@lukasgeiger.com" }
+    { name = "dev-bricks Maintainers", email = "kontakt@lukas-geiger-ai.de" }
 ]
 keywords = [
     "pyside6",
