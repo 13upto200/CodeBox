@@ -221,7 +221,7 @@ CodeBox 面向注重隐私的开发者、系统工程师以及需要物理隔离
 | **INV-PLUG-07: 声明式 JSON 插件** | **即时 JSON Schema**（零编译） |
 | **INV-PORT-08: 多根工作区** | **`.codebox-workspace`**（相对可移植路径） |
 | **INV-GIT-09: 内置 Porcelain Git 与 Diff** | **Porcelain 状态 + 统一 Diff** |
-| **INV-SLA-10: 48 小时安全 SLA 与 § 521 BGB** | **正式 SLA + § 521 BGB 声明** |
+| **INV-SLA-10: 48 小时安全 SLA 与 § 521 BGB** | **SLA 目标 + § 521 BGB 声明** |
 
 ---
 

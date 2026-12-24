@@ -221,7 +221,7 @@ CodeBox は、エアギャップ環境のデスクトップ IDE を必要とす�
 | **INV-PLUG-07: 宣言型 JSON プラグイン** | **即時 JSON スキーマ** (コンパイル不要) |
 | **INV-PORT-08: マルチルートワークスペース** | **`.codebox-workspace`** (相対パスでポータブル) |
 | **INV-GIT-09: 組み込み Porcelain Git と Diff** | **Porcelain ステータス + Unified Diff** |
-| **INV-SLA-10: 48 時間セキュリティ SLA と § 521 BGB** | **正式な SLA + § 521 BGB 通知** |
+| **INV-SLA-10: 48 時間セキュリティ SLA と § 521 BGB** | **SLA 目標 + § 521 BGB 通知** |
 
 ---
 
