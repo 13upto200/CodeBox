@@ -7,14 +7,11 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![Plattform: Windows | Linux | macOS](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)]()
 [![CI](https://github.com/dev-bricks/CodeBox/actions/workflows/ci.yml/badge.svg)](https://github.com/dev-bricks/CodeBox/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-360%20passed%20%7C%20100%25-brightgreen.svg)]()
-[![Datenschutz: Zero-Egress](https://img.shields.io/badge/datenschutz-100%25%20local--first%20%7C%20zero--egress-success.svg)](SECURITY.md)
 [![Sicherheitsrichtlinie](https://img.shields.io/badge/sicherheit-zweisprachige%20policy-blue.svg)](SECURITY.md)
 [![Ökosystem: dev-bricks](https://img.shields.io/badge/ecosystem-dev--bricks-blue.svg)](https://github.com/dev-bricks)
 [![Dachverband: open-bricks](https://img.shields.io/badge/part%20of-open--bricks-blue.svg)](https://github.com/open-bricks)
 [![LSP Ready](https://img.shields.io/badge/LSP-ready-purple.svg)]()
 [![Version: 0.3.5](https://img.shields.io/badge/version-0.3.5-green.svg)](CHANGELOG.md)
-[![SBOM Level 1](https://img.shields.io/badge/SBOM-Level%201%20Auditiert-blue.svg)](THIRD_PARTY_LICENSES.md)
 [![Letzte Prüfung](https://img.shields.io/badge/letzte%20pr%C3%BCfung-2026--10--04-informational.svg)](llms.txt)
 [![llms.txt](https://img.shields.io/badge/llms.txt-verf%C3%BCgbar-green.svg)](llms.txt)
 
@@ -35,7 +32,7 @@ CodeBox ist eine lokale Desktop-IDE für Windows-, Linux- und macOS-Entwickler, 
 - [4. Kernfähigkeiten & Laufzeitinvarianten](#kernfaehigkeiten--laufzeitinvarianten)
 - [5. Visuelle Demonstration](#visuelle-demonstration)
 - [6. Zielgruppen & Anwendungsfälle](#zielgruppen--anwendungsfaelle)
-- [7. Vergleichsmatrix gegenüber Alternativen](#vergleichsmatrix-gegenueber-alternativen)
+- [7. Eigenschaften im Überblick](#vergleichsmatrix-gegenueber-alternativen)
 - [8. Funktionsumfang](#funktionsumfang)
 - [9. Installation & Schnellstart](#installation--schnellstart)
 - [10. Language-Server-Protocol (LSP) Einrichtung](#lsp-einrichtung)
@@ -199,32 +196,30 @@ sequenceDiagram
 
 CodeBox wurde für datenschutzorientierte Entwickler, Systemingenieure und Autoren spezialisierter Entwicklertools konzipiert, die eine vollständig offlinefähige Desktop-IDE benötigen:
 
-| Kennung | Zielgruppe & Persona | Kernanforderung & Herausforderung | Lösungsansatz von CodeBox | Relevante Suchanfragen (High-Intent) |
-|---|---|---|---|---|
-| **[PERSONA-01]** | **Local-First & Offline-Entwickler** | Frustriert über erzwungene Cloud-Anmeldungen, Telemetrie-Egress und unbemerkte Netzwerkverbindungen moderner Editoren. | 100% offlinefähige Zero-Egress-Laufzeit (`INV-LOCAL-01`). Keine Remote-Telemetrie, keine Cloud-Abhängigkeiten, rein lokale Ausführung. | `local-first code editor`, `zero-egress python IDE`, `offline code editor windows` |
-| **[PERSONA-02]** | **Desktop- & System-Ingenieure** | Träge Electron-basierte IDEs mit Gigabytes an RAM-Verbrauch und 10+ Sekunden Startzeit bei Multi-Projekt-Setups. | Native PySide6 / C++ Qt Engine mit Kaltstart unter 1 Sekunde, minimalem Speicher-Footprint und Multi-Shell-Terminal (`INV-PERF-02`, `INV-TERM-06`). | `lightweight desktop IDE python`, `fast python code editor`, `pyside6 code editor` |
-| **[PERSONA-03]** | **Sicherheits- & Compliance-Verantwortliche** | Benötigen lückenlose Supply-Chain-Transparenz, unprivilegierten Nutzermodus, Zero-Copyleft-Isolation und definierte Reaktions-SLAs. | RunAsInvoker-Ausführung ohne Adminrechte (`INV-NOELEV-02`), Level 1 SBOM mit dynamischer LGPL-3.0-Isolation (`INV-LGPL-03`) und 48h Sicherheits-SLA (`INV-SLA-10`). | `secure offline editor SBOM`, `MIT code editor zero copyleft`, `enterprise compliant desktop IDE` |
-| **[PERSONA-04]** | **DSL- & Tooling-Autoren** | Komplexe Erweiterungsmodelle klassischer IDEs verlangen Kompilierung, Bundling und Konten in proprietären Marktplätzen. | Deklaratives JSON-Pluginsystem (`INV-PLUG-07`) für benutzerdefiniertes Syntax-Highlighting, Kommentarregeln und Auto-Pairing mit Hot-Reloading. | `declarative language editor plugin`, `custom dsl syntax highlighter`, `json language definition ide` |
+| Kennung | Zielgruppe & Persona | Kernanforderung & Herausforderung | Lösungsansatz von CodeBox |
+|---|---|---|---|
+| **[PERSONA-01]** | **Local-First & Offline-Entwickler** | Frustriert über erzwungene Cloud-Anmeldungen, Telemetrie-Egress und unbemerkte Netzwerkverbindungen moderner Editoren. | 100% offlinefähige Zero-Egress-Laufzeit (`INV-LOCAL-01`). Keine Remote-Telemetrie, keine Cloud-Abhängigkeiten, rein lokale Ausführung. |
+| **[PERSONA-02]** | **Desktop- & System-Ingenieure** | Träge Electron-basierte IDEs mit Gigabytes an RAM-Verbrauch und 10+ Sekunden Startzeit bei Multi-Projekt-Setups. | Native PySide6 / C++ Qt Engine mit Kaltstart unter 1 Sekunde, minimalem Speicher-Footprint und Multi-Shell-Terminal (`INV-PERF-02`, `INV-TERM-06`). |
+| **[PERSONA-03]** | **Sicherheits- & Compliance-Verantwortliche** | Benötigen lückenlose Supply-Chain-Transparenz, unprivilegierten Nutzermodus, Zero-Copyleft-Isolation und definierte Reaktions-SLAs. | RunAsInvoker-Ausführung ohne Adminrechte (`INV-NOELEV-02`), Level 1 SBOM mit dynamischer LGPL-3.0-Isolation (`INV-LGPL-03`) und 48h Sicherheits-SLA (`INV-SLA-10`). |
+| **[PERSONA-04]** | **DSL- & Tooling-Autoren** | Komplexe Erweiterungsmodelle klassischer IDEs verlangen Kompilierung, Bundling und Konten in proprietären Marktplätzen. | Deklaratives JSON-Pluginsystem (`INV-PLUG-07`) für benutzerdefiniertes Syntax-Highlighting, Kommentarregeln und Auto-Pairing mit Hot-Reloading. |
 
 ---
 
 <a id="comparative-matrix-vs-alternatives"></a><a id="vergleichsmatrix-gegenueber-alternativen"></a>
-## Vergleichsmatrix gegenüber Alternativen
+## Eigenschaften im Überblick
 
-Die folgende Matrix vergleicht CodeBox mit 4 verbreiteten Entwicklungsumgebungen entlang 10 technischer Kerninvarianten:
-
-| Technische Invariante | CodeBox (dev-bricks) | VS Code / VSCodium | Sublime Text | PyCharm Community | Schlanke CLI (Micro/Nano) |
-|---|---|---|---|---|---|
-| **INV-LOCAL-01: 100% Zero-Egress** | **Native Garantie** (Keine Telemetrie, voll offline) | Teilweise / Manuelles Telemetrie-Opt-Out nötig | Nativ (Kommerziell Closed-Source) | Telemetrie-Opt-Out erforderlich | Nativ (Reines Terminal) |
-| **INV-PERF-02: Kaltstart & Speicher** | **<1,0s Kaltstart** (Natives PySide6/Qt) | Schwer (Electron / Chromium RAM-Last) | Sehr schnell (Proprietäres C++) | Träge (JVM-Speicherbedarf) | Unmittelbar |
-| **INV-LGPL-03: Zero-Copyleft-Isolation** | **Permissiv / Dynamische LGPL** | Gemischt MIT / Proprietärer Marktplatz | Proprietäre Lizenz | Apache 2.0 | GPL-3.0 (Copyleft) |
-| **INV-CRASH-04: Schutz vor Datenverlust** | **Geschützte Puffer** (Tabs bleiben bei Schreibfehler) | Ja | Ja | Ja | Anfällig bei Terminal-Abbruch |
-| **INV-LSP-05: Asynchrone LSP-Engine** | **Threadsicherer Qt-Client** (`pylsp`, `clangd` etc.) | First-Class LSP Standard | Über LSP-Plugin | Integriertes eigenes Indexing | Keine / Externe Wrapper |
-| **INV-TERM-06: Eingebettetes Multi-Shell** | **`QProcess`-Terminal** (cmd/PowerShell/bash) | Integriertes xterm.js | Keine (Externes Terminal) | Integriertes Terminal | Native Shell-Umgebung |
-| **INV-PLUG-07: Deklarative JSON-Plugins** | **Sofortige JSON-Schemas** (Keine Kompilierung) | TypeScript Extension Bundle | Python-Skripte / Pakete | Java / Kotlin Plugins | Konfigurationsdateien |
-| **INV-PORT-08: Multi-Root-Workspaces** | **`.codebox-workspace`** (Relative portable Pfade) | `.code-workspace` | `.sublime-project` | `.idea` Projektordner | Verzeichnisargumente |
-| **INV-GIT-09: Git Porcelain & Diff-Viewer** | **Porcelain-Status + Unified Diff** | Umfangreiche Git-Integration | Basis Git-Badges | Umfangreiche Git-Integration | CLI Git-Befehle |
-| **INV-SLA-10: 48h Sicherheits-SLA & § 521 BGB** | **Formales SLA + § 521 BGB Hinweis** | Community-Triage | Herstellersupport | JetBrains Tracker | Best Effort |
+| Technische Invariante | CodeBox (dev-bricks) |
+|---|---|
+| **INV-LOCAL-01: 100% Zero-Egress** | **Native Garantie** (Keine Telemetrie, voll offline) |
+| **INV-PERF-02: Kaltstart & Speicher** | **<1,0s Kaltstart** (Natives PySide6/Qt) |
+| **INV-LGPL-03: Zero-Copyleft-Isolation** | **Permissiv / Dynamische LGPL** |
+| **INV-CRASH-04: Schutz vor Datenverlust** | **Geschützte Puffer** (Tabs bleiben bei Schreibfehler) |
+| **INV-LSP-05: Asynchrone LSP-Engine** | **Threadsicherer Qt-Client** (`pylsp`, `clangd` etc.) |
+| **INV-TERM-06: Eingebettetes Multi-Shell** | **`QProcess`-Terminal** (cmd/PowerShell/bash) |
+| **INV-PLUG-07: Deklarative JSON-Plugins** | **Sofortige JSON-Schemas** (Keine Kompilierung) |
+| **INV-PORT-08: Multi-Root-Workspaces** | **`.codebox-workspace`** (Relative portable Pfade) |
+| **INV-GIT-09: Git Porcelain & Diff-Viewer** | **Porcelain-Status + Unified Diff** |
+| **INV-SLA-10: 48h Sicherheits-SLA & § 521 BGB** | **SLA-Ziel + § 521 BGB Hinweis** |
 
 ---
 
@@ -411,7 +406,7 @@ CodeBox unterliegt verbindlichen Sicherheits- und Datenschutzvorgaben. Vollstän
 - **100% Offline-Betrieb (`INV-LOCAL-01`)**: Kein Tracking, keine Telemetrie oder ungefragte Datenübertragung.
 - **Unprivilegierter Modus (`INV-NOELEV-02`)**: Läuft vollständig mit normalen Benutzerrechten (RunAsInvoker).
 - **48-Stunden-Reaktions-SLA (`INV-SLA-10`)**: Jede gemeldete Sicherheitslücke erhält innerhalb von 48 Stunden eine erste Triage.
-- **Vertrauliche Meldungen**: Schwachstellen bitte vertraulich über [GitHub Security Advisories](https://github.com/dev-bricks/CodeBox/security/advisories/new) oder per E-Mail an `security@ellmos.ai` und `lukas@open-bricks.org` melden.
+- **Vertrauliche Meldungen**: Schwachstellen bitte vertraulich über [GitHub Security Advisories](https://github.com/dev-bricks/CodeBox/security/advisories/new) oder per E-Mail an `kontakt@lukas-geiger-ai.de` melden.
 
 ---
 
